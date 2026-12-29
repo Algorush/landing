@@ -1,0 +1,68 @@
+import {useEffect,useState} from 'react';
+import {createRoot} from 'react-dom/client';
+import {Canvas} from '@react-three/fiber';
+import Scene from './Scene';
+import {load,COLLECTIONS,FINISH,METAL} from './model';
+import './style.css';
+
+const TABS=['Коллекция','Отделка','Наполнение'];
+const hex=p=>p.slot==='body'||p.slot==='front'?null:'#'+p.mat.color.getHexString();
+
+// front elevation drawn from the real geometry
+function Elevation({data,finish}){
+  const b=data.box,w=b.max.x-b.min.x,h=b.max.y-b.min.y;
+  return <svg viewBox={`${b.min.x} ${-b.max.y} ${w} ${h}`} aria-hidden="true">
+    {data.parts.filter(p=>!p.item&&!p.extra).sort((a,c)=>a.geo.boundingBox.max.z-c.geo.boundingBox.max.z).map((p,i)=>{const q=p.geo.boundingBox;
+      return <rect key={i} x={q.min.x} y={-q.max.y} width={q.max.x-q.min.x} height={q.max.y-q.min.y} fill={hex(p)||FINISH[finish[p.slot]||'cashmere'][1]} stroke="#0005" strokeWidth=".008"/>})}
+  </svg>;
+}
+function Swatches({title,value,options,set}){
+  return <fieldset><legend>{title}<span>{options[value][0]}</span></legend><div className="swatches">
+    {Object.entries(options).map(([k,v])=><button key={k} title={v[0]} aria-label={v[0]} aria-pressed={value===k} onClick={()=>set(k)} style={{background:v[1]}}/>)}
+  </div></fieldset>;
+}
+function Switch({label,on,set}){return <button role="switch" aria-checked={on} className="switch" onClick={()=>set(!on)}>{label}<b/></button>}
+const start=id=>({body:'oak',front:'cashmere',...COLLECTIONS[id][2],metal:id==='08'?'champagne':id==='06'?'brass':'black'});
+
+function App(){
+  const [models,setModels]=useState(),[error,setError]=useState(false),[id,setId]=useState('01');
+  const [own,setOwn]=useState({}),[view,setView]=useState({items:true,extra:false,light:true,view:'iso'});
+  const [open,setOpen]=useState({}),[tab,setTab]=useState(TABS[0]),[copied,setCopied]=useState('');
+  useEffect(()=>{load().then(setModels,()=>setError(true))},[]);
+  const data=models?.[id],cfg={...start(id),...own[id],...view};
+  const set=k=>v=>{setOwn(o=>({...o,[id]:{...o[id],[k]:v}}));setCopied('')};
+  const see=k=>v=>setView(o=>({...o,[k]:v}));
+  const toggle=k=>setOpen(o=>({...o,[k]:!o[k]}));
+  const keys=t=>[...new Set(data?.parts.filter(p=>p[t]).map(p=>t+p[t]))];
+  const doors=keys('door'),drawers=keys('drawer');
+  const has=s=>data?.parts.some(p=>p.slot===s);
+  const group=(label,list)=>list.length>0&&<Switch label={label} on={list.every(k=>open[k])} set={v=>setOpen(o=>({...o,...Object.fromEntries(list.map(k=>[k,v]))}))}/>;
+  const size=data&&['x','y','z'].map(a=>Math.round((data.box.max[a]-data.box.min[a])*100));
+  const summary=`${COLLECTIONS[id][0]}${has('front')?`, фасады: ${FINISH[cfg.front][0]}`:''}, корпус: ${FINISH[cfg.body][0]}${has('metal')?`, металл: ${METAL[cfg.metal][0]}`:''}`;
+  const copy=()=>{const fail=()=>setCopied(summary);navigator.clipboard?navigator.clipboard.writeText(summary).then(()=>setCopied('Скопировано'),fail):fail()};
+  return <main>
+    <section className="stage">
+      <header><h1>{COLLECTIONS[id][0]}</h1><p>{COLLECTIONS[id][1]}{size&&`, ${size[0]} × ${size[1]} × ${size[2]} см`}</p></header>
+      {data?<Canvas shadows="soft" camera={{fov:34,near:.1,far:60}} dpr={[1,2]}><Scene data={data} id={id} cfg={cfg} open={open} toggle={toggle}/></Canvas>
+        :<p className="load">{error?'Не удалось загрузить модель. Обновите страницу в свежем браузере.':'Загружаем модель…'}</p>}
+      <nav>{[['iso','Общий вид'],['front','Спереди'],['side','Сбоку']].map(([k,l])=><button key={k} aria-pressed={view.view===k} onClick={()=>see('view')(k)}>{l}</button>)}</nav>
+    </section>
+    <aside>
+      <div role="tablist">{TABS.map(t=><button role="tab" key={t} aria-selected={tab===t} onClick={()=>setTab(t)}>{t}</button>)}</div>
+      <div className="body">
+        {tab===TABS[0]&&<div className="cards">{models&&Object.entries(COLLECTIONS).map(([k,c])=><button key={k} aria-pressed={id===k} onClick={()=>{setId(k);setOpen({});setCopied('')}}>
+          <Elevation data={models[k]} finish={{...start(k),...own[k]}}/><strong>{c[0]}</strong><small>{c[1]}</small></button>)}</div>}
+        {tab===TABS[1]&&<>{has('front')&&<Swatches title="Фасады" value={cfg.front} options={FINISH} set={set('front')}/>}
+          <Swatches title="Корпус и полки" value={cfg.body} options={FINISH} set={set('body')}/>
+          {has('metal')&&<Swatches title="Металл" value={cfg.metal} options={METAL} set={set('metal')}/>}</>}
+        {tab===TABS[2]&&<>{group('Открыть двери',doors)}{group('Выдвинуть ящики',drawers)}
+          <Switch label="Вещи на полках" on={view.items} set={see('items')}/>
+          <Switch label="Дополнительные полки" on={view.extra} set={see('extra')}/>
+          {has('led')&&<Switch label="Подсветка" on={view.light} set={see('light')}/>}
+          <p className="hint">Дверь или ящик можно открыть и нажатием прямо на модели.</p></>}
+      </div>
+      <footer><button onClick={copy}>Скопировать конфигурацию</button><p role="status">{copied}</p></footer>
+    </aside>
+  </main>;
+}
+createRoot(document.getElementById('root')).render(<App/>);
