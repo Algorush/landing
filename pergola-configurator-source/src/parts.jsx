@@ -8,8 +8,8 @@ function tex(name,rep,color){
   return cache[name]??=(()=>{const t=new T.TextureLoader().load(files[`./tex/${name}.jpg`]);
     if(color)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(1/rep,1/rep);t.anisotropy=8;return t})();
 }
-export const FRAME={graphite:['Графит','#34383b',.45,.5],white:['Белый фарфор','#e6e4dd',.4,.2],bronze:['Бронза','#6f5843',.38,.75],oak:['Термодуб','oak'],cedar:['Красный кедр','cedar']};
-export const FABRIC={ivory:['Лён айвори','#f0e8d8'],sand:['Песок','#c9b18d'],mushroom:['Грибной','#978878'],slate:['Сланец','#5d666b']};
+export const FRAME={graphite:['Graphite','#34383b',.45,.5],white:['Porcelain white','#e6e4dd',.4,.2],bronze:['Bronze','#6f5843',.38,.75],oak:['Thermo oak','oak'],cedar:['Red cedar','cedar']};
+export const FABRIC={ivory:['Ivory linen','#f0e8d8'],sand:['Sand','#c9b18d'],mushroom:['Mushroom','#978878'],slate:['Slate','#5d666b']};
 
 const mats={};
 const std=(key,o)=>mats[key]??=new T.MeshStandardMaterial({side:T.DoubleSide,...o});

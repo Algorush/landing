@@ -3,21 +3,21 @@ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import packed from './model.glbz?inline';
 
 export const COLLECTIONS={
-  '01':['Linea','Гладкие фасады',{body:'oak',front:'cashmere'}],
-  '02':['Reflex','Зеркальные двери',{}],
-  '03':['Atelier','Открытая гардеробная',{body:'oak',front:'walnut'}],
-  '04':['Ritmo','Реечные фасады',{body:'walnut',front:'oak'}],
-  '05':['Notte','Тёмный, четыре двери',{body:'graphite',front:'graphite'}],
-  '06':['Fascia','Вставки с латунью',{body:'linen',front:'cashmere'}],
-  '07':['Vetrina','Тонированное стекло',{body:'linen',front:'cashmere'}],
-  '08':['Luce','Глянцевые фасады',{body:'oak',front:'cashmere'}]};
+  '01':['Linea','Flat fronts',{body:'oak',front:'cashmere'}],
+  '02':['Reflex','Mirror doors',{}],
+  '03':['Atelier','Open walk-in',{body:'oak',front:'walnut'}],
+  '04':['Ritmo','Slatted fronts',{body:'walnut',front:'oak'}],
+  '05':['Notte','Dark, four doors',{body:'graphite',front:'graphite'}],
+  '06':['Fascia','Brass inlays',{body:'linen',front:'cashmere'}],
+  '07':['Vetrina','Tinted glass',{body:'linen',front:'cashmere'}],
+  '08':['Luce','Gloss fronts',{body:'oak',front:'cashmere'}]};
 
 // name, base colour, grain colour, pattern, roughness
-export const FINISH={oak:['Дуб натуральный','#bb9467','#7d5a38','wood',.45],walnut:['Орех американский','#76523a','#382316','wood',.4],
-  cashmere:['Кашемир','#e4ded5',0,0,.38],graphite:['Графит матовый','#393a3e',0,0,.5],cement:['Микроцемент','#aaa59d','#77726b','stone',.6],
+export const FINISH={oak:['Natural oak','#bb9467','#7d5a38','wood',.45],walnut:['American walnut','#76523a','#382316','wood',.4],
+  cashmere:['Cashmere','#e4ded5',0,0,.38],graphite:['Matte graphite','#393a3e',0,0,.5],cement:['Microcement','#aaa59d','#77726b','stone',.6],
   calacatta:['Calacatta','#ebe8e2','#8d877e','marble',.25],nero:['Nero','#202123','#bdb7ac','marble',.27],
-  sage:['Шалфей','#81876e',0,0,.49],linen:['Лён','#cfc6b6','#a89d8a','cloth',.8],denim:['Деним','#4e6076','#2b3a4e','cloth',.75]};
-export const METAL={black:['Чёрный','#222326'],champagne:['Шампань','#a5896d'],titan:['Титан','#8e9093'],brass:['Латунь','#b8934c']};
+  sage:['Sage','#81876e',0,0,.49],linen:['Linen','#cfc6b6','#a89d8a','cloth',.8],denim:['Denim','#4e6076','#2b3a4e','cloth',.75]};
+export const METAL={black:['Black','#222326'],champagne:['Champagne','#a5896d'],titan:['Titanium','#8e9093'],brass:['Brass','#b8934c']};
 
 const files=import.meta.glob('./tex/*.jpg',{eager:true,query:'?inline',import:'default'});
 const cache={};

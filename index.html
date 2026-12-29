@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Alexander Goryushkin — independent web developer building custom web applications, 2D/3D configurators, visual tools and data-driven products.">
-  <meta name="theme-color" content="#f7f8f5">
+  <meta name="theme-color" content="#0c120e">
   <title>Alexander Goryushkin — Web Developer & Interactive Experiences</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,21 +12,24 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="progress" aria-hidden="true"></div>
   <header class="header">
     <a class="logo" href="#top" aria-label="Alexander Goryushkin home">AG<span>.</span></a>
-    <nav class="nav" aria-label="Main navigation">
+    <nav class="nav" id="nav" aria-label="Main navigation">
       <a href="#services" data-i18n="navServices">Services</a>
       <a href="#work" data-i18n="navWork">Work</a>
       <a href="#about" data-i18n="navAbout">About</a>
     </nav>
     <div class="header-right">
+      <button class="menu" id="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
       <button class="language" id="langSwitch" type="button" aria-label="Switch language">ES</button>
       <a class="nav-contact" href="#contact" data-i18n="navContact">Let’s talk <span>↗</span></a>
     </div>
   </header>
 
   <main id="top">
-    <section class="hero container">
+    <section class="hero container" data-shape="0" data-alpha="1" data-shift="1">
       <div class="hero-content">
         <p class="eyebrow"><span class="availability"></span><span data-i18n="eyebrow">INDEPENDENT WEB DEVELOPER · CHILE</span></p>
         <h1 data-i18n="headline">I build digital products with <em>interactive</em> experiences.</h1>
@@ -37,17 +40,12 @@
         </div>
         <div class="hero-foot"><span data-i18n="location">Based in Chile · Working worldwide</span><span>JAVASCRIPT / WEBGL / CANVAS</span></div>
       </div>
-      <div class="hero-visual" aria-label="Abstract interactive 3D-inspired graphic">
-        <div class="visual-grid"></div><div class="visual-ring ring-a"></div><div class="visual-ring ring-b"></div>
-        <div class="visual-core"></div><div class="visual-sphere"></div>
-        <span class="visual-caption caption-a">DIGITAL / REAL</span><span class="visual-caption caption-b">IDEAS INTO TOOLS</span>
-        <span class="visual-index">01 — 04</span>
-      </div>
+      <div class="hero-space" aria-hidden="true"></div>
     </section>
 
-    <section class="capabilities-band" aria-label="Capabilities"><div class="container band-inner">WEB APPLICATIONS <i>✳</i> THREE.JS <i>✳</i> 2D / 3D CONFIGURATORS <i>✳</i> DATA VISUALIZATION <i>✳</i> AI INTEGRATION</div></section>
+    <section class="capabilities-band" aria-label="Capabilities"><div class="marquee"><span>WEB APPLICATIONS <i>✳</i> THREE.JS <i>✳</i> 2D / 3D CONFIGURATORS <i>✳</i> DATA VISUALIZATION <i>✳</i> AI INTEGRATION <i>✳</i> </span><span aria-hidden="true">WEB APPLICATIONS <i>✳</i> THREE.JS <i>✳</i> 2D / 3D CONFIGURATORS <i>✳</i> DATA VISUALIZATION <i>✳</i> AI INTEGRATION <i>✳</i> </span></div></section>
 
-    <section class="section container" id="services">
+    <section class="section container" id="services" data-shape="1" data-alpha=".3" data-shift=".6">
       <div class="section-top"><div><p class="eyebrow" data-i18n="servicesEyebrow">WHAT I DO</p><h2 data-i18n="servicesTitle">Development for ideas that need a custom approach.</h2></div><p class="section-aside" data-i18n="servicesAside">I help turn complex requirements into clear, usable browser-based tools.</p></div>
       <div class="services-grid">
         <article class="service-card"><span class="number">01</span><div class="service-symbol">⌘</div><h3 data-i18n="service1Title">Web applications</h3><p data-i18n="service1Text">Custom tools, interactive interfaces, dashboards and business workflows.</p></article>
@@ -62,14 +60,14 @@
         <div class="section-top work-top"><div><p class="eyebrow" data-i18n="workEyebrow">SELECTED WORK</p><h2 data-i18n="workTitle">A few things I’ve built.</h2></div><p class="section-aside" data-i18n="workAside">Interactive demos and selected examples from client and freelance work.</p></div>
 
         <div class="subsection-heading"><h3 data-i18n="demosTitle">Live configurator demos</h3><span data-i18n="demosNote">Explore the interface and change the options</span></div>
-        <div class="demo-grid">
-          <article class="demo-card demo-kitchen"><div class="demo-art art-kitchen"><span class="art-tag">01 / 3D CONFIGURATOR</span><div class="kitchen-shape"><i></i><b></b><span></span></div><span class="art-bottom">SPACE · MATERIAL · DETAIL</span></div><div class="demo-info"><div><h3 data-i18n="kitchenTitle">Modular kitchen</h3><p data-i18n="kitchenText">Configure room dimensions, kitchen layout, modules, fronts, worktops and finishes in 3D.</p></div><a class="round-link" href="/demos/kitchen/" aria-label="Open kitchen configurator">↗</a></div><div class="tags"><span>React</span><span>Three.js</span><span>React Three Fiber</span></div></article>
-          <article class="demo-card demo-pergola"><div class="demo-art art-pergola"><span class="art-tag">02 / 3D CONFIGURATOR</span><div class="pergola-shape"><i></i><b></b><span></span></div><span class="art-bottom">STRUCTURE · ROOF · LIGHT</span></div><div class="demo-info"><div><h3 data-i18n="pergolaTitle">Pergola designer</h3><p data-i18n="pergolaText">Adjust dimensions, roof type, side panels, materials and lighting. Preview the result in 3D.</p></div><a class="round-link" href="/demos/pergola/" aria-label="Open pergola configurator">↗</a></div><div class="tags"><span>React</span><span>Three.js</span><span>3D UI</span></div></article>
-          <article class="demo-card demo-wardrobe"><div class="demo-art art-wardrobe"><span class="art-tag">03 / 3D CONFIGURATOR</span><div class="wardrobe-shape"><i></i><b></b><span></span></div><span class="art-bottom">COLLECTION · FINISH · STORAGE</span></div><div class="demo-info"><div><h3 data-i18n="wardrobeTitle">Wardrobe collections</h3><p data-i18n="wardrobeText">Explore eight wardrobe collections, change finishes and hardware, and open doors and drawers.</p></div><a class="round-link" href="/demos/wardrobe/" aria-label="Open wardrobe configurator">↗</a></div><div class="tags"><span>React</span><span>Three.js</span><span>GLTF</span></div></article>
+        <div class="demo-grid" data-shape="2" data-alpha=".35" data-shift="0">
+          <article class="demo-card demo-kitchen"><a class="demo-art" href="/demos/kitchen/" tabindex="-1" aria-hidden="true"><img src="img/kitchen.jpg" alt="Modular kitchen configurator" loading="lazy" width="900" height="621"><span class="art-tag">01 / 3D CONFIGURATOR</span><span class="art-bottom">SPACE · MATERIAL · DETAIL</span></a><div class="demo-info"><div><h3 data-i18n="kitchenTitle">Modular kitchen</h3><p data-i18n="kitchenText">Configure room dimensions, kitchen layout, modules, fronts, worktops and finishes in 3D.</p></div><a class="round-link" href="/demos/kitchen/" aria-label="Open kitchen configurator">↗</a></div><div class="tags"><span>React</span><span>Three.js</span><span>React Three Fiber</span></div></article>
+          <article class="demo-card demo-pergola"><a class="demo-art" href="/demos/pergola/" tabindex="-1" aria-hidden="true"><img src="img/pergola.jpg" alt="Pergola configurator" loading="lazy" width="900" height="621"><span class="art-tag">02 / 3D CONFIGURATOR</span><span class="art-bottom">STRUCTURE · ROOF · LIGHT</span></a><div class="demo-info"><div><h3 data-i18n="pergolaTitle">Pergola designer</h3><p data-i18n="pergolaText">Adjust dimensions, roof type, side panels, materials and lighting. Preview the result in 3D.</p></div><a class="round-link" href="/demos/pergola/" aria-label="Open pergola configurator">↗</a></div><div class="tags"><span>React</span><span>Three.js</span><span>3D UI</span></div></article>
+          <article class="demo-card demo-wardrobe"><a class="demo-art" href="/demos/wardrobe/" tabindex="-1" aria-hidden="true"><img src="img/wardrobe.jpg" alt="Wardrobe configurator" loading="lazy" width="900" height="621"><span class="art-tag">03 / 3D CONFIGURATOR</span><span class="art-bottom">COLLECTION · FINISH · STORAGE</span></a><div class="demo-info"><div><h3 data-i18n="wardrobeTitle">Wardrobe collections</h3><p data-i18n="wardrobeText">Explore eight wardrobe collections, change finishes and hardware, and open doors and drawers.</p></div><a class="round-link" href="/demos/wardrobe/" aria-label="Open wardrobe configurator">↗</a></div><div class="tags"><span>React</span><span>Three.js</span><span>GLTF</span></div></article>
         </div>
 
         <div class="subsection-heading portfolio-heading"><h3 data-i18n="portfolioTitle">Selected client work</h3><span data-i18n="portfolioNote">Examples of different product types and technical challenges</span></div>
-        <div class="case-grid">
+        <div class="case-grid" data-shape="3" data-alpha=".4" data-shift="0">
           <article class="case-card"><div class="case-meta"><span>01 / CREATIVE SAAS</span><span>2D EDITOR</span></div><h3>Pagerator</h3><p data-i18n="pageratorText">A SaaS platform for collecting reviews and turning them into presentations and social content, including a full interactive editor built with Konva.js.</p><div class="case-stack">Next.js · MongoDB · React-Konva · Stripe</div></article>
           <article class="case-card"><div class="case-meta"><span>02 / HEALTHCARE</span><span>MEDICAL TOOL</span></div><h3>Cairsplan</h3><p data-i18n="cairsplanText">A specialized 2D planning application for eye surgeons, designed to support precise visual workflows.</p><div class="case-stack">JavaScript · Canvas · 2D graphics</div></article>
           <article class="case-card"><div class="case-meta"><span>03 / DATA VISUALIZATION</span><span>TABLEAU EXTENSION</span></div><h3>Interactive 3D Globe</h3><p data-i18n="tableauText">A Three.js globe with selectable geographic regions connected to Tableau dashboard filters.</p><div class="case-stack">Three.js · JavaScript · Tableau</div></article>
@@ -80,14 +78,15 @@
       </div>
     </section>
 
-    <section class="section container about-section" id="about">
+    <section class="section container about-section" id="about" data-shape="4" data-alpha=".45" data-shift="0">
       <div class="about-aside"><p class="eyebrow" data-i18n="aboutEyebrow">ABOUT</p><div class="about-monogram">AG<span>.</span></div><p class="about-location">CHILE · REMOTE</p></div>
       <div class="about-content"><h2 data-i18n="aboutTitle">A hands-on developer for interactive, data-rich products.</h2><p data-i18n="aboutText">I’m Alexander, an independent web developer with 6+ years of experience building web services and visual applications. My work combines front-end engineering, interactive 2D/3D graphics and practical integrations. I can develop a focused feature, extend an existing product or build a custom application around your workflow.</p><div class="skills"><span>JavaScript</span><span>HTML / CSS</span><span>Three.js</span><span>A-Frame</span><span>Canvas API</span><span>React</span><span>Next.js</span><span>Python</span><span>PostgreSQL</span><span>ECharts</span></div></div>
     </section>
 
-    <section class="contact-section" id="contact"><div class="container contact-inner"><p class="eyebrow" data-i18n="contactEyebrow">HAVE A PROJECT IN MIND?</p><h2 data-i18n="contactTitle">Let’s make something useful.</h2><p data-i18n="contactText">Tell me about the product, problem or feature you want to build.</p><a class="button button-light" href="mailto:aleotu@gmail.com">aleotu@gmail.com <span>↗</span></a><div class="social-links"><a href="https://www.upwork.com/freelancers/~0143a89ea408211b9c" target="_blank" rel="noopener noreferrer">Upwork ↗</a><a href="https://github.com/Algorush" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/alexander-goryushkin/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div></section>
+    <section class="contact-section" id="contact" data-shape="5" data-alpha=".6" data-shift="0"><div class="container contact-inner"><p class="eyebrow" data-i18n="contactEyebrow">HAVE A PROJECT IN MIND?</p><h2 data-i18n="contactTitle">Let’s make something useful.</h2><p data-i18n="contactText">Tell me about the product, problem or feature you want to build.</p><a class="button button-light" href="mailto:aleotu@gmail.com">aleotu@gmail.com <span>↗</span></a><div class="social-links"><a href="https://www.upwork.com/freelancers/~0143a89ea408211b9c" target="_blank" rel="noopener noreferrer">Upwork ↗</a><a href="https://github.com/Algorush" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/alexander-goryushkin/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div></section>
   </main>
   <footer class="footer container"><span>© <span id="year"></span> Alexander Goryushkin</span><span data-i18n="footerText">Independent web developer · Available for remote projects</span></footer>
   <script src="script.js"></script>
+  <script src="fx.js"></script>
 </body>
 </html>

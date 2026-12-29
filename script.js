@@ -29,3 +29,35 @@ const switcher=document.getElementById('langSwitch');
 function setLanguage(next){language=next;document.documentElement.lang=next;document.querySelectorAll('[data-i18n]').forEach(el=>{const value=copy[next][el.dataset.i18n];if(value)el.innerHTML=value;});switcher.textContent=next==='en'?'ES':'EN';}
 switcher.addEventListener('click',()=>setLanguage(language==='en'?'es':'en'));
 document.getElementById('year').textContent=new Date().getFullYear();
+
+// reveal on scroll, active link, progress bar, mobile menu, card tilt
+const reveal = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
+}), { threshold: .12 });
+document.querySelectorAll('.section-top,.service-card,.demo-card,.case-card,.about-content,.about-aside,.contact-inner,.subsection-heading')
+  .forEach(el => { el.classList.add('reveal'); el.style.transitionDelay = `${[...el.parentNode.children].indexOf(el) % 3 * 70}ms`; reveal.observe(el); });
+
+const menu = document.getElementById('menu'), nav = document.getElementById('nav');
+const setMenu = open => { menu.setAttribute('aria-expanded', open); nav.classList.toggle('open', open); };
+menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+nav.addEventListener('click', () => setMenu(false));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+const links = [...nav.querySelectorAll('a')];
+function onScroll() {
+  document.documentElement.style.setProperty('--progress', scrollY / Math.max(1, document.body.scrollHeight - innerHeight));
+  const current = links.filter(a => document.querySelector(a.hash).getBoundingClientRect().top < innerHeight * .4).pop();
+  links.forEach(a => a.classList.toggle('active', a === current));
+}
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
+  document.querySelectorAll('.demo-card,.service-card,.case-card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--mx', `${x * 100}%`); card.style.setProperty('--my', `${y * 100}%`);
+      card.style.setProperty('--rx', `${(.5 - y) * 5}deg`); card.style.setProperty('--ry', `${(x - .5) * 5}deg`);
+    });
+    card.addEventListener('pointerleave', () => { card.style.removeProperty('--rx'); card.style.removeProperty('--ry'); });
+  });
+}

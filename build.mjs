@@ -13,9 +13,11 @@ const demos = [
 
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
-for (const file of ['index.html', 'styles.css', 'script.js']) {
+for (const file of ['index.html', 'styles.css', 'script.js', 'fx.js']) {
   await cp(path.join(root, file), path.join(output, file));
 }
+
+await cp(path.join(root, 'img'), path.join(output, 'img'), { recursive: true });
 
 for (const [sourceName, demoName] of demos) {
   const source = path.join(root, sourceName);

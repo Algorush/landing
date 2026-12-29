@@ -1,13 +1,13 @@
 export const D=.6,CORNER=.62;
 export const TYPES={ // name, default width, allowed widths, tall
-  door:['Шкаф с дверцами',.6,[.3,.4,.45,.6,.8,.9]],drawers:['Шкаф с ящиками',.6,[.4,.45,.6,.8,.9]],
-  sink:['Мойка',.8,[.6,.8,.9]],hob:['Варочная панель',.8,[.6,.8,.9]],oven:['Духовка под столешницей',.6,[.6]],
-  dish:['Посудомойка',.6,[.45,.6]],shelf:['Открытые полки',.4,[.3,.4,.45,.6]],
-  panel:['Доборная панель',.15,[.15,.2]],gap:['Пустое место',.6,[.3,.4,.45,.6,.8,.9]],
-  tallOven:['Пенал с духовками',.6,[.6],true],pantry:['Пенал-кладовая',.6,[.4,.45,.6],true],fridge:['Холодильник',.6,[.6,.9],true]};
-export const UPPER={door:'Закрытый',glass:'Витрина',shelf:'Полки',hood:'Вытяжка',none:'Пусто'};
-export const RUNS={back:'Задняя стена',left:'Левая стена',right:'Правая стена',island:'Остров'};
-export const SHAPES={line:['Прямая',[]],left:['Угловая слева',['left']],right:['Угловая справа',['right']],u:['П-образная',['left','right']]};
+  door:['Door cabinet',.6,[.3,.4,.45,.6,.8,.9]],drawers:['Drawer cabinet',.6,[.4,.45,.6,.8,.9]],
+  sink:['Sink',.8,[.6,.8,.9]],hob:['Cooktop',.8,[.6,.8,.9]],oven:['Under-counter oven',.6,[.6]],
+  dish:['Dishwasher',.6,[.45,.6]],shelf:['Open shelves',.4,[.3,.4,.45,.6]],
+  panel:['Filler panel',.15,[.15,.2]],gap:['Empty space',.6,[.3,.4,.45,.6,.8,.9]],
+  tallOven:['Tall oven unit',.6,[.6],true],pantry:['Tall pantry',.6,[.4,.45,.6],true],fridge:['Fridge',.6,[.6,.9],true]};
+export const UPPER={door:'Closed',glass:'Glass cabinet',shelf:'Shelves',hood:'Hood',none:'Nothing'};
+export const RUNS={back:'Back wall',left:'Left wall',right:'Right wall',island:'Island'};
+export const SHAPES={line:['Straight',[]],left:['L-shape left',['left']],right:['L-shape right',['right']],u:['U-shape',['left','right']]};
 
 let uid=1;
 export const mk=(type,extra={})=>({id:'m'+Date.now().toString(36)+uid++,type,w:TYPES[type][1],up:type==='hob'?'hood':'door',...extra});

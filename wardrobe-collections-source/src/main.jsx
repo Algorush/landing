@@ -5,7 +5,7 @@ import Scene from './Scene';
 import {load,COLLECTIONS,FINISH,METAL} from './model';
 import './style.css';
 
-const TABS=['Коллекция','Отделка','Наполнение'];
+const TABS=['Collection','Finishes','Interior'];
 const hex=p=>p.slot==='body'||p.slot==='front'?null:'#'+p.mat.color.getHexString();
 
 // front elevation drawn from the real geometry
@@ -38,30 +38,30 @@ function App(){
   const has=s=>data?.parts.some(p=>p.slot===s);
   const group=(label,list)=>list.length>0&&<Switch label={label} on={list.every(k=>open[k])} set={v=>setOpen(o=>({...o,...Object.fromEntries(list.map(k=>[k,v]))}))}/>;
   const size=data&&['x','y','z'].map(a=>Math.round((data.box.max[a]-data.box.min[a])*100));
-  const summary=`${COLLECTIONS[id][0]}${has('front')?`, фасады: ${FINISH[cfg.front][0]}`:''}, корпус: ${FINISH[cfg.body][0]}${has('metal')?`, металл: ${METAL[cfg.metal][0]}`:''}`;
-  const copy=()=>{const fail=()=>setCopied(summary);navigator.clipboard?navigator.clipboard.writeText(summary).then(()=>setCopied('Скопировано'),fail):fail()};
+  const summary=`${COLLECTIONS[id][0]}${has('front')?`, fronts: ${FINISH[cfg.front][0]}`:''}, carcass: ${FINISH[cfg.body][0]}${has('metal')?`, metal: ${METAL[cfg.metal][0]}`:''}`;
+  const copy=()=>{const fail=()=>setCopied(summary);navigator.clipboard?navigator.clipboard.writeText(summary).then(()=>setCopied('Copied'),fail):fail()};
   return <main>
     <section className="stage">
-      <header><h1>{COLLECTIONS[id][0]}</h1><p>{COLLECTIONS[id][1]}{size&&`, ${size[0]} × ${size[1]} × ${size[2]} см`}</p></header>
+      <header><h1>{COLLECTIONS[id][0]}</h1><p>{COLLECTIONS[id][1]}{size&&`, ${size[0]} × ${size[1]} × ${size[2]} cm`}</p></header>
       {data?<Canvas shadows="soft" camera={{fov:34,near:.1,far:60}} dpr={[1,2]}><Scene data={data} id={id} cfg={cfg} open={open} toggle={toggle}/></Canvas>
-        :<p className="load">{error?'Не удалось загрузить модель. Обновите страницу в свежем браузере.':'Загружаем модель…'}</p>}
-      <nav>{[['iso','Общий вид'],['front','Спереди'],['side','Сбоку']].map(([k,l])=><button key={k} aria-pressed={view.view===k} onClick={()=>see('view')(k)}>{l}</button>)}</nav>
+        :<p className="load">{error?'The model could not be loaded. Please reload in an up-to-date browser.':'Loading model…'}</p>}
+      <nav>{[['iso','Overview'],['front','Front'],['side','Side']].map(([k,l])=><button key={k} aria-pressed={view.view===k} onClick={()=>see('view')(k)}>{l}</button>)}</nav>
     </section>
     <aside>
       <div role="tablist">{TABS.map(t=><button role="tab" key={t} aria-selected={tab===t} onClick={()=>setTab(t)}>{t}</button>)}</div>
       <div className="body">
         {tab===TABS[0]&&<div className="cards">{models&&Object.entries(COLLECTIONS).map(([k,c])=><button key={k} aria-pressed={id===k} onClick={()=>{setId(k);setOpen({});setCopied('')}}>
           <Elevation data={models[k]} finish={{...start(k),...own[k]}}/><strong>{c[0]}</strong><small>{c[1]}</small></button>)}</div>}
-        {tab===TABS[1]&&<>{has('front')&&<Swatches title="Фасады" value={cfg.front} options={FINISH} set={set('front')}/>}
-          <Swatches title="Корпус и полки" value={cfg.body} options={FINISH} set={set('body')}/>
-          {has('metal')&&<Swatches title="Металл" value={cfg.metal} options={METAL} set={set('metal')}/>}</>}
-        {tab===TABS[2]&&<>{group('Открыть двери',doors)}{group('Выдвинуть ящики',drawers)}
-          <Switch label="Вещи на полках" on={view.items} set={see('items')}/>
-          <Switch label="Дополнительные полки" on={view.extra} set={see('extra')}/>
-          {has('led')&&<Switch label="Подсветка" on={view.light} set={see('light')}/>}
-          <p className="hint">Дверь или ящик можно открыть и нажатием прямо на модели.</p></>}
+        {tab===TABS[1]&&<>{has('front')&&<Swatches title="Fronts" value={cfg.front} options={FINISH} set={set('front')}/>}
+          <Swatches title="Carcass and shelves" value={cfg.body} options={FINISH} set={set('body')}/>
+          {has('metal')&&<Swatches title="Metal" value={cfg.metal} options={METAL} set={set('metal')}/>}</>}
+        {tab===TABS[2]&&<>{group('Open doors',doors)}{group('Open drawers',drawers)}
+          <Switch label="Items on shelves" on={view.items} set={see('items')}/>
+          <Switch label="Extra shelves" on={view.extra} set={see('extra')}/>
+          {has('led')&&<Switch label="Lighting" on={view.light} set={see('light')}/>}
+          <p className="hint">You can also open a door or drawer by clicking it on the model.</p></>}
       </div>
-      <footer><button onClick={copy}>Скопировать конфигурацию</button><p role="status">{copied}</p></footer>
+      <footer><button onClick={copy}>Copy configuration</button><p role="status">{copied}</p></footer>
     </aside>
   </main>;
 }
