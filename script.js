@@ -1,55 +1,31 @@
-const translations = {
+const copy = {
   en: {
-    navServices:"Services",navWork:"Selected work",navAbout:"About",navContact:"Contact",letsTalk:"Let’s talk",
-    eyebrow:"INDEPENDENT WEB DEVELOPER · CHILE",headline:'I build useful digital products with <em>interactive</em> experiences.',
-    lead:"Web applications, 2D/3D interfaces, data visualization and practical AI integrations — designed around real-world needs.",
-    contactMe:"Contact me",exploreWork:"Explore selected work ↓",location:"Based in Chile · Available for remote projects",
-    whatIDo:"WHAT I DO",servicesTitle:"Development for ideas that need more than a template.",
-    service1Title:"Web applications",service1Text:"Custom browser-based tools, interactive interfaces and business applications.",
-    service2Title:"2D & 3D experiences",service2Text:"Product configurators, maps, simulations and visual experiences with Canvas and WebGL.",
-    service3Title:"Data visualization",service3Text:"Interactive charts, dashboards and custom visual components for complex information.",
-    service4Title:"AI integrations",service4Text:"AI-assisted search, conversational interfaces and integrations with existing data.",
-    selectedWork:"SELECTED WORK & EXPERIENCE",workTitle:"A few areas I’ve worked in.",workNote:"A selection of project types and technical work. Detailed case studies and links can be added here.",
-    work1Title:"Interactive 2D & 3D applications",work1Text:"Browser-based configurators, maps, simulations and custom visual interfaces using JavaScript, Three.js, A-Frame and Canvas.",
-    work2Title:"Smart product and plant catalogues",work2Text:"Catalogue experiences with natural-language search, structured product data and PostgreSQL-backed retrieval.",
-    work3Title:"Data-driven visual tools",work3Text:"Custom visual components and interactive 3D data views, including work with Tableau extensions and ECharts.",
-    work4Title:"Engineering and practical web tools",work4Text:"Web interfaces for specialized workflows, including engineering calculations and medical or scientific use cases.",
-    aboutMe:"ABOUT ME",aboutTitle:"Independent developer focused on practical, custom-built solutions.",
-    aboutText:"I’m Alexander Goryushkin, a web developer based in Chile. I work across front-end development, interactive graphics and data-driven applications. I enjoy turning complex requirements into clear, usable tools and can contribute to an existing product or build a focused solution from scratch.",
-    contactEyebrow:"HAVE A PROJECT IN MIND?",contactTitle:"Let’s build something useful.",contactText:"Tell me what you’re working on and where you need help.",
-    footerNote:"Independent professional · Chile",footerRight:"Built with care, not a template."
+    navServices:'Services',navWork:'Work',navAbout:'About',navContact:'Let’s talk',
+    eyebrow:'INDEPENDENT WEB DEVELOPER · CHILE',headline:'I build digital products with <em>interactive</em> experiences.',
+    intro:'Custom web applications, 2D/3D configurators and data-driven interfaces — from a focused feature to a complete product.',viewWork:'Explore my work',contactMe:'Discuss a project',location:'Based in Chile · Working worldwide',
+    servicesEyebrow:'WHAT I DO',servicesTitle:'Development for ideas that need a custom approach.',servicesAside:'I help turn complex requirements into clear, usable browser-based tools.',
+    service1Title:'Web applications',service1Text:'Custom tools, interactive interfaces, dashboards and business workflows.',service2Title:'2D & 3D experiences',service2Text:'Product configurators, 3D viewers, maps and visual simulations.',service3Title:'Data visualization',service3Text:'Interactive charts, geographic views and custom visual components.',service4Title:'AI-powered features',service4Text:'Semantic search, structured-data retrieval and practical AI integrations.',
+    workEyebrow:'SELECTED WORK',workTitle:'A few things I’ve built.',workAside:'Interactive demos and selected examples from client and freelance work.',demosTitle:'Live configurator demos',demosNote:'Explore the interface and change the options',
+    kitchenTitle:'Modular kitchen',kitchenText:'Configure room dimensions, kitchen layout, modules, fronts, worktops and finishes in 3D.',pergolaTitle:'Pergola designer',pergolaText:'Adjust dimensions, roof type, side panels, materials and lighting. Preview the result in 3D.',wardrobeTitle:'Wardrobe collections',wardrobeText:'Explore eight wardrobe collections, change finishes and hardware, and open doors and drawers.',
+    portfolioTitle:'Selected client work',portfolioNote:'Examples of different product types and technical challenges',pageratorText:'A SaaS platform for collecting reviews and turning them into presentations and social content, including a full interactive editor built with Konva.js.',cairsplanText:'A specialized 2D planning application for eye surgeons, designed to support precise visual workflows.',tableauText:'A Three.js globe with selectable geographic regions connected to Tableau dashboard filters.',solarText:'A solar-planning experience using Google 3D Maps, with custom shader adjustments for shadows and visual details.',catalogueText:'A plant catalogue with natural-language search, structured product data and PostgreSQL-backed retrieval.',engineeringText:'Web-based services for specialized calculations and technical workflows, focused on making complex inputs easier to work with.',
+    aboutEyebrow:'ABOUT',aboutTitle:'A hands-on developer for interactive, data-rich products.',aboutText:'I’m Alexander, an independent web developer with 6+ years of experience building web services and visual applications. My work combines front-end engineering, interactive 2D/3D graphics and practical integrations. I can develop a focused feature, extend an existing product or build a custom application around your workflow.',
+    contactEyebrow:'HAVE A PROJECT IN MIND?',contactTitle:'Let’s make something useful.',contactText:'Tell me about the product, problem or feature you want to build.',footerText:'Independent web developer · Available for remote projects'
   },
   es: {
-    navServices:"Servicios",navWork:"Proyectos",navAbout:"Sobre mí",navContact:"Contacto",letsTalk:"Hablemos",
-    eyebrow:"DESARROLLADOR WEB INDEPENDIENTE · CHILE",headline:'Creo productos digitales útiles con experiencias <em>interactivas</em>.',
-    lead:"Aplicaciones web, interfaces 2D/3D, visualización de datos e integraciones prácticas de IA, enfocadas en necesidades reales.",
-    contactMe:"Contactarme",exploreWork:"Ver proyectos ↓",location:"En Chile · Disponible para proyectos remotos",
-    whatIDo:"QUÉ HAGO",servicesTitle:"Desarrollo para ideas que necesitan algo más que una plantilla.",
-    service1Title:"Aplicaciones web",service1Text:"Herramientas web a medida, interfaces interactivas y aplicaciones para negocios.",
-    service2Title:"Experiencias 2D y 3D",service2Text:"Configuradores, mapas, simulaciones y experiencias visuales con Canvas y WebGL.",
-    service3Title:"Visualización de datos",service3Text:"Gráficos interactivos, paneles y componentes visuales para información compleja.",
-    service4Title:"Integraciones de IA",service4Text:"Búsqueda asistida por IA, interfaces conversacionales e integración con datos existentes.",
-    selectedWork:"EXPERIENCIA Y PROYECTOS",workTitle:"Algunas áreas en las que he trabajado.",workNote:"Una selección de tipos de proyectos y experiencia técnica. Aquí se pueden añadir casos de estudio y enlaces.",
-    work1Title:"Aplicaciones interactivas 2D y 3D",work1Text:"Configuradores, mapas, simulaciones e interfaces visuales en navegador con JavaScript, Three.js, A-Frame y Canvas.",
-    work2Title:"Catálogos inteligentes de productos y plantas",work2Text:"Catálogos con búsqueda en lenguaje natural, datos estructurados y consultas respaldadas por PostgreSQL.",
-    work3Title:"Herramientas visuales basadas en datos",work3Text:"Componentes visuales personalizados y vistas 3D interactivas, incluyendo extensiones de Tableau y ECharts.",
-    work4Title:"Herramientas web especializadas",work4Text:"Interfaces para flujos de trabajo específicos, incluidos cálculos de ingeniería y soluciones médicas o científicas.",
-    aboutMe:"SOBRE MÍ",aboutTitle:"Desarrollador independiente enfocado en soluciones prácticas y a medida.",
-    aboutText:"Soy Alexander Goryushkin, desarrollador web radicado en Chile. Trabajo en desarrollo frontend, gráficos interactivos y aplicaciones basadas en datos. Me interesa convertir requisitos complejos en herramientas claras y fáciles de usar, tanto colaborando en productos existentes como desarrollando soluciones específicas desde cero.",
-    contactEyebrow:"¿TIENES UN PROYECTO EN MENTE?",contactTitle:"Construyamos algo útil.",contactText:"Cuéntame en qué estás trabajando y cómo puedo ayudarte.",
-    footerNote:"Profesional independiente · Chile",footerRight:"Hecho con cuidado, no con una plantilla."
+    navServices:'Servicios',navWork:'Proyectos',navAbout:'Sobre mí',navContact:'Hablemos',
+    eyebrow:'DESARROLLADOR WEB INDEPENDIENTE · CHILE',headline:'Creo productos digitales con experiencias <em>interactivas</em>.',
+    intro:'Aplicaciones web a medida, configuradores 2D/3D e interfaces basadas en datos: desde una función concreta hasta un producto completo.',viewWork:'Ver proyectos',contactMe:'Hablemos de tu proyecto',location:'En Chile · Trabajo con clientes de todo el mundo',
+    servicesEyebrow:'QUÉ HAGO',servicesTitle:'Desarrollo para ideas que necesitan un enfoque a medida.',servicesAside:'Convierto requisitos complejos en herramientas web claras y fáciles de usar.',
+    service1Title:'Aplicaciones web',service1Text:'Herramientas a medida, interfaces interactivas, paneles y flujos de trabajo.',service2Title:'Experiencias 2D y 3D',service2Text:'Configuradores de productos, visores 3D, mapas y simulaciones visuales.',service3Title:'Visualización de datos',service3Text:'Gráficos interactivos, vistas geográficas y componentes visuales personalizados.',service4Title:'Funciones con IA',service4Text:'Búsqueda semántica, recuperación de datos e integraciones prácticas de IA.',
+    workEyebrow:'PROYECTOS DESTACADOS',workTitle:'Algunos proyectos que he desarrollado.',workAside:'Demos interactivas y ejemplos seleccionados de trabajos para clientes.',demosTitle:'Demos de configuradores',demosNote:'Explora la interfaz y cambia las opciones',
+    kitchenTitle:'Cocina modular',kitchenText:'Configura las dimensiones, distribución, módulos, frentes, encimeras y acabados en 3D.',pergolaTitle:'Diseñador de pérgolas',pergolaText:'Ajusta dimensiones, techo, paneles laterales, materiales e iluminación. Visualiza el resultado en 3D.',wardrobeTitle:'Colecciones de armarios',wardrobeText:'Explora ocho colecciones, cambia acabados y herrajes, y abre puertas y cajones.',
+    portfolioTitle:'Trabajos seleccionados',portfolioNote:'Ejemplos de productos y desafíos técnicos diferentes',pageratorText:'Plataforma SaaS para recopilar reseñas y convertirlas en presentaciones y contenido para redes, con un editor interactivo desarrollado con Konva.js.',cairsplanText:'Aplicación especializada de planificación 2D para cirujanos oftalmológicos, diseñada para flujos visuales precisos.',tableauText:'Globo 3D desarrollado con Three.js, con regiones seleccionables conectadas a filtros de paneles Tableau.',solarText:'Experiencia de planificación solar con Google 3D Maps y ajustes de shaders para sombras y detalles visuales.',catalogueText:'Catálogo de plantas con búsqueda en lenguaje natural, datos estructurados y consultas respaldadas por PostgreSQL.',engineeringText:'Servicios web para cálculos especializados y flujos técnicos, con interfaces que facilitan el trabajo con datos complejos.',
+    aboutEyebrow:'SOBRE MÍ',aboutTitle:'Desarrollador práctico para productos interactivos y basados en datos.',aboutText:'Soy Alexander, desarrollador web independiente con más de 6 años de experiencia creando servicios web y aplicaciones visuales. Combino desarrollo frontend, gráficos interactivos 2D/3D e integraciones prácticas. Puedo desarrollar una función concreta, ampliar un producto existente o crear una aplicación a medida para tu flujo de trabajo.',
+    contactEyebrow:'¿TIENES UN PROYECTO EN MENTE?',contactTitle:'Construyamos algo útil.',contactText:'Cuéntame sobre el producto, problema o función que quieres desarrollar.',footerText:'Desarrollador web independiente · Disponible para proyectos remotos'
   }
 };
-let lang = "en";
-const switcher = document.getElementById("langSwitch");
-function setLanguage(next) {
-  lang = next;
-  document.documentElement.lang = next;
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    const value = translations[next][el.dataset.i18n];
-    if (value) el.innerHTML = value;
-  });
-  switcher.textContent = next === "en" ? "ES" : "EN";
-}
-switcher.addEventListener("click", () => setLanguage(lang === "en" ? "es" : "en"));
-document.getElementById("year").textContent = new Date().getFullYear();
+let language='en';
+const switcher=document.getElementById('langSwitch');
+function setLanguage(next){language=next;document.documentElement.lang=next;document.querySelectorAll('[data-i18n]').forEach(el=>{const value=copy[next][el.dataset.i18n];if(value)el.innerHTML=value;});switcher.textContent=next==='en'?'ES':'EN';}
+switcher.addEventListener('click',()=>setLanguage(language==='en'?'es':'en'));
+document.getElementById('year').textContent=new Date().getFullYear();
