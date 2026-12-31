@@ -1,3 +1,5 @@
+import {lowPower,hasWebGL2} from './device';
+import * as T from 'three';
 import {useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Canvas} from '@react-three/fiber';
@@ -43,7 +45,7 @@ function App(){
   return <main>
     <section className="stage">
       <header><h1>Pergola</h1><p>{m(c.w)} × {m(c.d)}, area {area} m²</p></header>
-      <Canvas shadows="soft" dpr={[1,1.75]} camera={{position:[7,4,8],fov:35,near:.1,far:90}}><Scene c={c}/></Canvas>
+      {!hasWebGL2?<p className="load">This browser does not support WebGL 2.</p>:<Canvas onCreated={({gl})=>{if(lowPower)gl.toneMapping=T.NeutralToneMapping;gl.domElement.addEventListener('webglcontextlost',e=>e.preventDefault())}} shadows="soft" dpr={[1,lowPower?1.5:1.75]} camera={{position:[7,4,8],fov:35,near:.1,far:90}}><Scene c={c}/></Canvas>}
       <nav>{Object.entries(VIEWS).map(([k,l])=><button key={k} aria-pressed={c.view===k} onClick={()=>set('view')(k)}>{l}</button>)}</nav>
       <div className="times" role="group" aria-label="Time of day">{Object.entries(TIME).map(([k,l])=><button key={k} aria-pressed={c.time===k} onClick={()=>set('time')(k)}>{l}</button>)}</div>
     </section>

@@ -1,3 +1,4 @@
+import {lowPower} from './device';
 import {useCallback,useEffect,useMemo,useRef} from 'react';
 import {useFrame,useThree} from '@react-three/fiber';
 import {OrbitControls,Environment,Lightformer} from '@react-three/drei';
@@ -102,7 +103,7 @@ export default function Scene({c}){
       <Lightformer intensity={.7*t.fill} position={[5,2,-3]} rotation-y={-Math.PI/2} scale={[6,3,1]}/>
     </Environment>
     <hemisphereLight args={[t.tint,'#4a4a44']} intensity={t.amb*k*k}/>
-    <directionalLight position={t.sun} intensity={t.power*k} color={t.tint} castShadow shadow-mapSize={[2048,2048]} shadow-bias={-.0003} shadow-normalBias={.02}>
+    <directionalLight position={t.sun} intensity={t.power*k} color={t.tint} castShadow shadow-mapSize={lowPower?[1024,1024]:[2048,2048]} shadow-bias={-.0003} shadow-normalBias={.02}>
       <orthographicCamera attach="shadow-camera" args={[-10,10,10,-10,1,35]}/>
     </directionalLight>
     <mesh rotation-x={-Math.PI/2} position-y={-.06} receiveShadow><circleGeometry args={[40,64]}/><meshStandardMaterial color="#77846a" roughness={1} envMapIntensity={k}/></mesh>
@@ -125,6 +126,6 @@ export default function Scene({c}){
       <mesh><cylinderGeometry args={[.035,.035,.02]}/><meshBasicMaterial color="#ffe2b0" toneMapped={false}/></mesh>
       <pointLight position={[0,-.12,-ez*.25]} color="#ffd4a3" intensity={t.lamp*c.lamp} distance={7}/></group>))}
     <Camera view={c.view} w={w} d={d} h={h}/>
-    <EffectComposer multisampling={0}><N8AO aoRadius={.35} distanceFalloff={.8} intensity={2} quality="medium"/><ToneMapping mode={ToneMappingMode.NEUTRAL}/><SMAA/></EffectComposer>
+    {!lowPower&&<EffectComposer multisampling={0}><N8AO aoRadius={.35} distanceFalloff={.8} intensity={2} quality="medium"/><ToneMapping mode={ToneMappingMode.NEUTRAL}/><SMAA/></EffectComposer>}
   </>;
 }

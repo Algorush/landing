@@ -1,3 +1,5 @@
+import {lowPower,hasWebGL2} from './device';
+import * as T from 'three';
 import {useEffect,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Canvas} from '@react-three/fiber';
@@ -28,7 +30,7 @@ function App(){
   const [models,setModels]=useState(),[error,setError]=useState(false),[id,setId]=useState('01');
   const [own,setOwn]=useState({}),[view,setView]=useState({items:true,extra:false,light:true,view:'iso'});
   const [open,setOpen]=useState({}),[tab,setTab]=useState(TABS[0]),[copied,setCopied]=useState('');
-  useEffect(()=>{load().then(setModels,()=>setError(true))},[]);
+  useEffect(()=>{load().then(setModels,e=>{console.error(e);setError(true)})},[]);
   const data=models?.[id],cfg={...start(id),...own[id],...view};
   const set=k=>v=>{setOwn(o=>({...o,[id]:{...o[id],[k]:v}}));setCopied('')};
   const see=k=>v=>setView(o=>({...o,[k]:v}));
@@ -43,7 +45,7 @@ function App(){
   return <main>
     <section className="stage">
       <header><h1>{COLLECTIONS[id][0]}</h1><p>{COLLECTIONS[id][1]}{size&&`, ${size[0]} × ${size[1]} × ${size[2]} cm`}</p></header>
-      {data?<Canvas shadows="soft" camera={{fov:34,near:.1,far:60}} dpr={[1,2]}><Scene data={data} id={id} cfg={cfg} open={open} toggle={toggle}/></Canvas>
+      {!hasWebGL2?<p className="load">This browser does not support WebGL 2.</p>:data?<Canvas onCreated={({gl})=>{if(lowPower)gl.toneMapping=T.NeutralToneMapping;gl.domElement.addEventListener('webglcontextlost',e=>e.preventDefault())}} shadows="soft" camera={{fov:34,near:.1,far:60}} dpr={[1,lowPower?1.5:1.75]}><Scene data={data} id={id} cfg={cfg} open={open} toggle={toggle}/></Canvas>
         :<p className="load">{error?'The model could not be loaded. Please reload in an up-to-date browser.':'Loading model…'}</p>}
       <nav>{[['iso','Overview'],['front','Front'],['side','Side']].map(([k,l])=><button key={k} aria-pressed={view.view===k} onClick={()=>see('view')(k)}>{l}</button>)}</nav>
     </section>

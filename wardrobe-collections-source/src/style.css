@@ -31,3 +31,11 @@ legend{width:100%;display:flex;justify-content:space-between}legend span{font-we
 .swatches{grid-template-columns:repeat(5,1fr);gap:12px}.body .swatches button{aspect-ratio:1;border-radius:50%;padding:0;border:1px solid var(--line)}
 .body .swatches [aria-pressed=true]{outline:2px solid var(--pine);outline-offset:3px;box-shadow:none}
 .hint{color:var(--mute);margin-top:14px}
+
+/* touch, mobile and browser compatibility */
+html,body,#root,main{overscroll-behavior:none}
+.stage{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.stage canvas{touch-action:none;display:block}
+button{touch-action:manipulation}
+@supports (height:100dvh){html,body,#root,main{height:100dvh}}
+@media(pointer:coarse){button{min-height:40px}input[type=range]{height:32px}}
+@media(max-width:760px){.body{overscroll-behavior:contain}footer{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}}

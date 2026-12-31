@@ -1,3 +1,4 @@
+import {lowPower} from './device';
 import {useEffect,useMemo,useRef} from 'react';
 import {useFrame,useThree} from '@react-three/fiber';
 import {OrbitControls,ContactShadows,Environment,Lightformer} from '@react-three/drei';
@@ -70,7 +71,7 @@ export default function Scene({data,id,cfg,open,toggle}){
       <Lightformer intensity={.9} position={[5,1.5,1]} rotation-y={-Math.PI/2} scale={[2,4,1]} color="#e6eeff"/>
       <Lightformer intensity={.7} position={[0,1.5,6]} rotation-y={Math.PI} scale={[7,3,1]}/>
     </Environment>
-    <directionalLight position={[-2.5,4.5,3.5]} intensity={1.5} color="#fff4e6" castShadow shadow-mapSize={[2048,2048]} shadow-bias={-.0004} shadow-normalBias={.012} shadow-radius={6}>
+    <directionalLight position={[-2.5,4.5,3.5]} intensity={1.5} color="#fff4e6" castShadow shadow-mapSize={lowPower?[1024,1024]:[2048,2048]} shadow-bias={-.0004} shadow-normalBias={.012} shadow-radius={6}>
       <orthographicCamera attach="shadow-camera" args={[-6,6,6,-3,.5,16]}/>
     </directionalLight>
     <mesh rotation-x={-Math.PI/2} position-y={-.002} receiveShadow><planeGeometry args={[30,30]}/><shadowMaterial opacity={.16}/></mesh>
@@ -78,10 +79,10 @@ export default function Scene({data,id,cfg,open,toggle}){
     {['door','drawer'].map(t=>Object.entries(groups[t]).map(([k,p])=><Moving key={id+t+k} hinge={t==='door'} parts={p} mats={mats} open={open[t+k]} toggle={()=>toggle(t+k)}/>))}
     <ContactShadows key={id} position={[0,data.box.min.y,0]} scale={8} blur={2} opacity={.45} far={1.5} frames={1}/>
     <Camera view={cfg.view} box={data.box} id={id}/>
-    <EffectComposer multisampling={0}>
+    {!lowPower&&<EffectComposer multisampling={0}>
       <N8AO aoRadius={.22} distanceFalloff={.5} intensity={1.8} quality="medium"/>
       <ToneMapping mode={ToneMappingMode.NEUTRAL}/>
       <SMAA/>
-    </EffectComposer>
+    </EffectComposer>}
   </>;
 }

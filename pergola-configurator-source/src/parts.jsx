@@ -2,7 +2,7 @@ import {useMemo} from 'react';
 import * as T from 'three';
 import wisteria from './wisteria.json';
 
-const files=import.meta.glob('./tex/*.jpg',{eager:true,query:'?inline',import:'default'});
+const files=import.meta.glob('./tex/*.jpg',{eager:true,query:'?url',import:'default'});
 const cache={};
 function tex(name,rep,color){
   return cache[name]??=(()=>{const t=new T.TextureLoader().load(files[`./tex/${name}.jpg`]);

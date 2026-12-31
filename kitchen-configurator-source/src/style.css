@@ -42,3 +42,24 @@ nav button{padding:7px 11px}nav button:disabled{opacity:.35}.body>.chips{margin-
 @media(max-width:760px){header{top:8px;left:8px}header p{display:none}header h1{font-size:18px}.times{top:8px;right:8px}nav{font-size:11px}nav button{padding:6px 7px}}
 .actions{position:absolute;bottom:68px;left:50%;translate:-50%;display:flex;align-items:center;gap:6px;background:var(--panel);padding:6px 6px 6px 14px;border-radius:99px;white-space:nowrap;box-shadow:0 4px 18px #0003}.actions span{font-weight:500;margin-right:6px}.actions button{padding:7px 12px;border-radius:99px;border:1px solid var(--line)}.actions .danger{background:#b9492f;border-color:#b9492f;color:#fff}@media(max-width:760px){.actions{bottom:48px;font-size:12px}.actions span{display:none}.actions{padding-left:6px}}
 nav{align-items:center}.sep{width:1px;align-self:stretch;margin:6px 4px;background:var(--line)}nav .hist{display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 8px;border-radius:12px}.hist svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.hist small{font-size:10px;line-height:1.2}.actions{bottom:80px}@media(max-width:760px){.actions{bottom:60px}}
+
+/* messages, soft rows, unavailable items */
+.toast{position:absolute;top:92px;left:50%;translate:-50%;width:min(420px,calc(100% - 24px));display:flex;gap:10px;align-items:start;background:#7d2a17;color:#fff;padding:11px 14px;border-radius:10px;box-shadow:0 8px 24px #0004;z-index:5;animation:pop .2s}
+.toast button{color:#fff;margin-left:auto}@keyframes pop{from{opacity:0;margin-top:-8px}}
+.modules .soft{color:var(--mute);border-style:dashed}.chips .na{opacity:.45}
+.load{pointer-events:none}
+/* touch, mobile and browser compatibility */
+html,body,#root,main{height:100%;overscroll-behavior:none}
+.stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.stage canvas{touch-action:none;display:block}
+button{touch-action:manipulation}
+@supports (height:100dvh){html,body,#root,main{height:100dvh}}
+@media(pointer:coarse){button,select{min-height:44px}.actions button,.times button{min-height:40px}select{font-size:16px}input[type=range]{height:32px}}
+@media(max-width:760px){
+main{grid-template-rows:minmax(0,55%) minmax(0,45%)}.body{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+nav{max-width:calc(100% - 12px);bottom:6px}.actions{bottom:66px;max-width:calc(100% - 12px);overflow-x:auto}.toast{top:52px;font-size:13px}
+footer{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:760px) and (orientation:landscape){main{grid-template-columns:1fr 300px;grid-template-rows:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.toast.info{background:#2f5d4a}
+@media(max-width:760px){.actions span{display:inline;font-size:12px;margin-right:2px}}

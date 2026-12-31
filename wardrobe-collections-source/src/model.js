@@ -1,6 +1,7 @@
 import * as T from 'three';
+import {gunzipSync} from 'fflate';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
-import packed from './model.glbz?inline';
+import packed from './model.glbz?url';
 
 export const COLLECTIONS={
   '01':['Linea','Flat fronts',{body:'oak',front:'cashmere'}],
@@ -19,7 +20,7 @@ export const FINISH={oak:['Natural oak','#bb9467','#7d5a38','wood',.45],walnut:[
   sage:['Sage','#81876e',0,0,.49],linen:['Linen','#cfc6b6','#a89d8a','cloth',.8],denim:['Denim','#4e6076','#2b3a4e','cloth',.75]};
 export const METAL={black:['Black','#222326'],champagne:['Champagne','#a5896d'],titan:['Titanium','#8e9093'],brass:['Brass','#b8934c']};
 
-const files=import.meta.glob('./tex/*.jpg',{eager:true,query:'?inline',import:'default'});
+const files=import.meta.glob('./tex/*.jpg',{eager:true,query:'?url',import:'default'});
 const cache={};
 export function texture(name,color=true){
   const url=files[`./tex/${name}.jpg`];
@@ -42,8 +43,11 @@ function boxUV(geo){ // real-world mapping, grain vertical on uprights
 }
 
 export async function load(){
-  const bytes=Uint8Array.from(atob(packed.split(',')[1]),c=>c.charCodeAt(0));
-  const bin=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  // a data: URI in the single-file build, a separate cacheable file on a server
+  const bytes=packed.startsWith('data:')?Uint8Array.from(atob(packed.split(',')[1]),c=>c.charCodeAt(0))
+    :new Uint8Array(await (await fetch(packed)).arrayBuffer());
+  // DecompressionStream is missing before Safari 16.4 and Firefox 113
+  const bin=window.DecompressionStream?await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():gunzipSync(bytes).buffer;
   const {scene}=await new GLTFLoader().parseAsync(bin,'');
   scene.updateMatrixWorld(true);
   const out={};

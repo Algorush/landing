@@ -29,3 +29,10 @@ The three demos will be available at:
 ## Vercel
 
 The included `vercel.json` configures Vercel to run the root build script and publish `dist`. In the Vercel project settings, use the repository root as the Root Directory and let the configuration file define the build command and output directory. The build script installs and builds each Vite configurator, then copies its single-file build into the portfolio output.
+
+## Configurator structure and performance
+
+- Kitchen: `src/model/` (pure layout logic with tests, `npm test`), `src/state/` (undo/redo, saving), `src/scene/` (three.js), `src/ui/` (panel).
+- `npm run build` makes cacheable chunks; `npm run build:single` makes one standalone HTML file.
+- Kitchen renders on demand (only when something changes). On touch or low-core devices all three demos drop ambient occlusion, cap pixel density and use smaller shadow maps.
+- Requires WebGL 2: Safari 15+, current Chrome, Edge and Firefox.

@@ -35,3 +35,11 @@ legend{width:100%;display:flex;justify-content:space-between}legend span{font-we
 nav button{padding:7px 11px}@media(max-width:760px){nav{font-size:11px}nav button{padding:6px 8px}}
 header{background:color-mix(in srgb,var(--panel),transparent 15%);color:var(--ink)!important;padding:10px 14px;border-radius:8px;top:16px;left:16px}header h1{font-size:28px}
 .times{position:absolute;top:16px;right:16px;display:flex;gap:2px;padding:4px;border-radius:99px;background:var(--panel)}.times button{padding:6px 13px;border-radius:99px}.times [aria-pressed=true]{background:var(--ink);color:var(--panel)}[role=tablist]{gap:16px}@media(max-width:760px){.times{top:8px;right:8px;font-size:12px}header{top:8px;left:8px}header p{display:none}header h1{font-size:18px}.times button{padding:5px 9px}}
+
+/* touch, mobile and browser compatibility */
+html,body,#root,main{overscroll-behavior:none}
+.stage{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.stage canvas{touch-action:none;display:block}
+button{touch-action:manipulation}
+@supports (height:100dvh){html,body,#root,main{height:100dvh}}
+@media(pointer:coarse){button{min-height:40px}input[type=range]{height:32px}}
+@media(max-width:760px){.body{overscroll-behavior:contain}footer{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}}
