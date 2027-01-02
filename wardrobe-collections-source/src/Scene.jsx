@@ -5,12 +5,12 @@ import {OrbitControls,ContactShadows,Environment,Lightformer} from '@react-three
 import {EffectComposer,N8AO,SMAA,ToneMapping} from '@react-three/postprocessing';
 import {ToneMappingMode} from 'postprocessing';
 import * as T from 'three';
-import {FINISH,METAL,texture} from './model';
+import {FINISH,METAL,texture,covers} from './model';
 
 const damp=T.MathUtils.damp;
 const bounds=parts=>parts.reduce((b,p)=>b.union(p.geo.boundingBox),new T.Box3());
 
-function Moving({parts,mats,open,toggle,hinge}){
+function Moving({parts,mats,open,toggle,hinge,name,progress,waits}){
   const g=useRef();
   const d=useMemo(()=>{
     if(!hinge)return null;
@@ -18,9 +18,19 @@ function Moving({parts,mats,open,toggle,hinge}){
     const left=h.length?bounds(h).getCenter(new T.Vector3()).x>c.x:c.x<0;
     return {dir:left?-1:1,pivot:new T.Vector3(left?leaf.min.x:leaf.max.x,0,leaf.max.z)};
   },[parts,hinge]);
-  useFrame((_,dt)=>{
-    if(d)g.current.rotation.y=damp(g.current.rotation.y,open?d.dir*1.7:0,5,dt);
-    else g.current.position.z=damp(g.current.position.z,open?.36:0,6,dt);
+  useEffect(()=>()=>{delete progress[name]},[]);
+  // progress: 0 closed, 1 open. A drawer waits for its doors to open, a door waits for its drawers to go in.
+  useFrame((_,delta)=>{
+    const dt=Math.min(delta,.05),p=k=>progress[k]??0;
+    if(d){
+      const target=open||waits.some(k=>p(k)>.04)?1:0;
+      g.current.rotation.y=damp(g.current.rotation.y,target*d.dir*1.7,6,dt);
+      progress[name]=g.current.rotation.y/(d.dir*1.7);
+    }else{
+      const target=open&&waits.every(k=>p(k)>.85)?1:0;
+      g.current.position.z=damp(g.current.position.z,target*.36,9,dt);
+      progress[name]=g.current.position.z/.36;
+    }
   });
   return <group ref={g} position={d?d.pivot:[0,0,0]} onClick={e=>{e.stopPropagation();if(e.delta<5)toggle()}}>
     <group position={d?d.pivot.clone().negate():[0,0,0]}>{parts.map((p,i)=><mesh key={i} geometry={p.geo} material={mats(p)} castShadow={!p.mat.transparent} receiveShadow/>)}</group>
@@ -43,8 +53,8 @@ function Camera({view,box,id}){
   return <OrbitControls ref={ctl} enablePan={false} minDistance={1.2} maxDistance={14} maxPolarAngle={1.62} onStart={()=>moving.current=false}/>;
 }
 
-export default function Scene({data,id,cfg,open,toggle}){
-  const cache=useRef({}).current;
+export default function Scene({marker,data,id,cfg,open,toggle}){
+  const cache=useRef({}).current,progress=useRef({}).current,behind=useMemo(()=>covers(data),[data]);
   const metal=useMemo(()=>new T.MeshStandardMaterial({metalness:.8,roughness:.3,side:T.DoubleSide}),[]);
   metal.color.set(METAL[cfg.metal][1]);
   const finish=k=>cache[k]??=(()=>{
@@ -76,8 +86,11 @@ export default function Scene({data,id,cfg,open,toggle}){
     </directionalLight>
     <mesh rotation-x={-Math.PI/2} position-y={-.002} receiveShadow><planeGeometry args={[30,30]}/><shadowMaterial opacity={.16}/></mesh>
     {groups.still.map((p,i)=>(!p.item||cfg.items)&&(!p.extra||cfg.extra)&&<mesh key={id+i} geometry={p.geo} material={mats(p)} castShadow={!p.mat.transparent} receiveShadow/>)}
-    {['door','drawer'].map(t=>Object.entries(groups[t]).map(([k,p])=><Moving key={id+t+k} hinge={t==='door'} parts={p} mats={mats} open={open[t+k]} toggle={()=>toggle(t+k)}/>))}
+    {['door','drawer'].map(t=>Object.entries(groups[t]).map(([k,p])=><Moving key={id+t+k} hinge={t==='door'} name={t+k} progress={progress} waits={t==='drawer'?behind[t+k]??[]:Object.keys(behind).filter(d=>behind[d].includes(t+k))} parts={p} mats={mats} open={open[t+k]} toggle={()=>toggle(t+k)}/>))}
     <ContactShadows key={id} position={[0,data.box.min.y,0]} scale={8} blur={2} opacity={.45} far={1.5} frames={1}/>
+    {/* outline of the section being edited */}
+    {marker&&<mesh position={[(marker.x0+marker.x1)/2,(marker.y0+marker.y1)/2,(marker.z0+marker.z1)/2]} raycast={()=>null}>
+      <boxGeometry args={[marker.x1-marker.x0,marker.y1-marker.y0,marker.z1-marker.z0+.03]}/><meshBasicMaterial color="#ff8a1f" transparent opacity={.1} depthWrite={false}/></mesh>}
     <Camera view={cfg.view} box={data.box} id={id}/>
     {!lowPower&&<EffectComposer multisampling={0}>
       <N8AO aoRadius={.22} distanceFalloff={.5} intensity={1.8} quality="medium"/>

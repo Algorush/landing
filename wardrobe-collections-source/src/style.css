@@ -39,3 +39,4 @@ button{touch-action:manipulation}
 @supports (height:100dvh){html,body,#root,main{height:100dvh}}
 @media(pointer:coarse){button{min-height:40px}input[type=range]{height:32px}}
 @media(max-width:760px){.body{overscroll-behavior:contain}footer{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}}
+.chips.sections{grid-template-columns:repeat(4,1fr)}.sections button{justify-content:center;text-align:center}.counter{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:700}.counter>div{display:flex;align-items:center;gap:10px}.counter button{width:38px;height:38px;border:1px solid var(--line);border-radius:6px;font-size:20px}.counter button:disabled{opacity:.35}.counter output{min-width:18px;text-align:center}.apply{width:100%;padding:10px;border:1px solid var(--pine);border-radius:6px;margin-bottom:18px}

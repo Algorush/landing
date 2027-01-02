@@ -32,7 +32,7 @@ export function texture(name,color=true){
   return cache[name]=t;
 }
 
-function boxUV(geo){ // real-world mapping, grain vertical on uprights
+export function boxUV(geo){ // real-world mapping, grain vertical on uprights
   const p=geo.attributes.position,n=geo.attributes.normal,uv=new Float32Array(p.count*2);
   for(let i=0;i<p.count;i++){
     const ax=Math.abs(n.getX(i)),ay=Math.abs(n.getY(i)),az=Math.abs(n.getZ(i)),x=p.getX(i),y=p.getY(i),z=p.getZ(i);
@@ -61,7 +61,15 @@ export async function load(){
     const slot=/\/ (Корпус|Горизонтали|Внутренние|Спинка|Цоколь)/.test(mn)?'body':/\/ Фасады/.test(mn)?'front':/Орех • поперёк/.test(mn)?'walnut':/\/ (Ручки|Рамки)|Шампань|Титан|анодир/.test(mn)?'metal':/LED|отражённый/.test(mn)?'led':null;
     const c=out[id]??={parts:[],box:new T.Box3()};
     const extra=/Доп\. полки/.test(s);if(!extra)c.box.union(geo.boundingBox);
-    c.parts.push({extra,geo,slot,mat:m,item:/Предметы/.test(s),door:(s.match(/Створка (\d+)_Group/)||[])[1],handle:/Ручка \d+_Group/.test(s),drawer:(s.match(/Выдвижной ([\d.]+)_Group/)||[])[1]});
+    c.parts.push({name:path[0],section:(s.match(/Секция (\d)_Group/)||[])[1],extra,geo,slot,mat:m,item:/Предметы/.test(s),door:(s.match(/Створка (\d+)_Group/)||[])[1],handle:/Ручка \d+_Group/.test(s),drawer:(s.match(/Выдвижной ([\d.]+)_Group/)||[])[1]});
   });
   return out;
+}
+
+// which doors stand in front of each drawer (their widths overlap)
+export function covers(data){
+  const span=key=>{const b=new T.Box3();data.parts.filter(p=>p[key[0]]===key[1]&&!p.handle).forEach(p=>b.union(p.geo.boundingBox));return b};
+  const ids=type=>[...new Set(data.parts.filter(p=>p[type]).map(p=>p[type]))];
+  return Object.fromEntries(ids('drawer').map(d=>{const a=span(['drawer',d]);
+    return ['drawer'+d,ids('door').filter(n=>{const b=span(['door',n]);return Math.min(a.max.x,b.max.x)-Math.max(a.min.x,b.min.x)>.03}).map(n=>'door'+n)]}));
 }
